@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Dashboard</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1 class="header-title">Finance Dashboard</h1>
+        <div class="role-selector">
+          <label for="roleToggle">Role:</label>
+          <select id="roleToggle" class="role-select">
+            <option value="viewer">Viewer</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button id="themeToggle" class="btn btn-secondary">🌙</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="dashboard-overview">
+          <h2 class="section-title">Overview</h2>
+          <div class="summary-cards">
+            <div class="card card-balance">
+              <div class="card-icon">💰</div>
+              <div class="card-content">
+                <p class="card-label">Total Balance</p>
+                <p class="card-value" id="totalBalance">$0.00</p>
+              </div>
+            </div>
+            <div class="card card-income">
+              <div class="card-icon">📈</div>
+              <div class="card-content">
+                <p class="card-label">Total Income</p>
+                <p class="card-value" id="totalIncome">$0.00</p>
+              </div>
+            </div>
+            <div class="card card-expense">
+              <div class="card-icon">📉</div>
+              <div class="card-content">
+                <p class="card-label">Total Expenses</p>
+                <p class="card-value" id="totalExpenses">$0.00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="visualizations">
+            <div class="chart-container">
+              <h3 class="chart-title">Monthly Balance Trend</h3>
+              <canvas id="balanceChart"></canvas>
+            </div>
+            <div class="chart-container">
+              <h3 class="chart-title">Spending by Category</h3>
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="insights-section">
+          <h2 class="section-title">Insights</h2>
+          <div class="insights-grid">
+            <div class="insight-card">
+              <h4>Highest Spending Category</h4>
+              <p id="highestCategory" class="insight-value">-</p>
+            </div>
+            <div class="insight-card">
+              <h4>Monthly Comparison</h4>
+              <p id="monthlyComparison" class="insight-value">-</p>
+            </div>
+            <div class="insight-card">
+              <h4>Average Transaction</h4>
+              <p id="avgTransaction" class="insight-value">-</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="transactions-section">
+          <div class="section-header">
+            <h2 class="section-title">Transactions</h2>
+            <button id="addTransactionBtn" class="btn btn-primary" style="display: none;">+ Add Transaction</button>
+          </div>
+
+          <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search transactions..." class="search-input" />
+            <select id="typeFilter" class="filter-select">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="categoryFilter" class="filter-select">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="sortBy" class="filter-select">
+              <option value="date-desc">Date (Newest)</option>
+              <option value="date-asc">Date (Oldest)</option>
+              <option value="amount-desc">Amount (High to Low)</option>
+              <option value="amount-asc">Amount (Low to High)</option>
+            </select>
+          </div>
+
+          <div id="transactionsList" class="transactions-list"></div>
+        </section>
+      </main>
+
+      <div id="modal" class="modal">
+        <div class="modal-content">
+          <span class="modal-close">&times;</span>
+          <h2 id="modalTitle">Add Transaction</h2>
+          <form id="transactionForm">
+            <div class="form-group">
+              <label for="transactionDate">Date</label>
+              <input type="date" id="transactionDate" required />
+            </div>
+            <div class="form-group">
+              <label for="transactionAmount">Amount</label>
+              <input type="number" id="transactionAmount" step="0.01" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="transactionType">Type</label>
+              <select id="transactionType" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="transactionCategory">Category</label>
+              <input type="text" id="transactionCategory" required />
+            </div>
+            <div class="form-group">
+              <label for="transactionDescription">Description</label>
+              <input type="text" id="transactionDescription" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
